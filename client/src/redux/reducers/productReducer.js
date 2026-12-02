@@ -1,12 +1,10 @@
 // import * as actionTypes from "../constants/productsConstants";
 
-
 // export const getProductsReducer = ( state = { products:[]},action)=>{
 
 //   switch(action.type) {
 //     case actionTypes.GET_PRODUCTS_SUCCESS:
 //      return {products : action.payload}
-
 
 //     case actionTypes.GET_PRODUCTS_FAIL:
 //     return {error : action.payload }
@@ -15,12 +13,9 @@
 //         return state
 //   }
 
-
-
-
 // };
 
-import * as actionTypes from "../constants/productsConstants";
+import * as actionTypes from '../constants/productsConstants';
 
 const initialState = {
   products: [],
@@ -47,34 +42,31 @@ export const getProductsReducer = (state = initialState, action) => {
   }
 };
 
-export const getProductDetailReducer = (state = {product: {}}, action) => {
+export const getProductDetailReducer = (state = { product: {} }, action) => {
   switch (action.type) {
     case actionTypes.GET_PRODUCT_DETAILS_REQUEST:
       return {
-        loading:true,
+        loading: true,
         error: null, // Clear error on success
       };
 
     case actionTypes.GET_PRODUCT_DETAILS_SUCCESS:
       return {
-        loading:false,
+        loading: false,
         product: action.payload,
         error: action.payload,
       };
 
-      case actionTypes.GET_PRODUCT_DETAILS_FAIL:
+    case actionTypes.GET_PRODUCT_DETAILS_FAIL:
       return {
-        loading:false,
+        loading: false,
         error: action.payload,
       };
-      case actionTypes.GET_PRODUCT_DETAILS_RESET:
+    case actionTypes.GET_PRODUCT_DETAILS_RESET:
       return {
-       
-        product:{}
-        
+        product: {},
       };
     default:
       return state;
   }
 };
-

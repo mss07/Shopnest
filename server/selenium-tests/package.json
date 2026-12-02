@@ -1,0 +1,41 @@
+{
+  "name": "shopnest-selenium-tests",
+  "version": "1.0.0",
+  "description": "Selenium WebDriver tests for ShopNest e-commerce application",
+  "main": "index.js",
+  "scripts": {
+    "test": "mocha tests/**/*.test.js --timeout 30000",
+    "test:browsing": "mocha tests/productBrowsing.test.js --timeout 30000",
+    "test:search": "mocha tests/productSearch.test.js --timeout 30000",
+    "test:headless": "set HEADLESS=true&& npm test",
+    "test:firefox": "set BROWSER=firefox&& npm test",
+    "test:edge": "set BROWSER=edge&& npm test",
+    "test:full": "node scripts/start-and-test.js",
+    "test:puppeteer": "mocha puppeteer-test.js --timeout 60000",
+    "test:puppeteer-browsing": "mocha tests/puppeteerProductBrowsing.test.js --timeout 60000",
+    "test:puppeteer-search": "mocha tests/puppeteerProductSearch.test.js --timeout 60000",
+    "test:puppeteer-all": "mocha tests/puppeteer*.test.js --timeout 60000"
+  },
+  "keywords": [
+    "selenium",
+    "webdriver",
+    "testing",
+    "e-commerce",
+    "automation"
+  ],
+  "author": "ShopNest Team",
+  "license": "MIT",
+  "dependencies": {
+    "chai": "^4.3.10",
+    "edgedriver": "^5.4.0",
+    "geckodriver": "^4.2.1",
+    "mocha": "^10.2.0",
+    "selenium-webdriver": "^4.15.0"
+  },
+  "devDependencies": {
+    "chromedriver": "^143.0.3",
+    "dotenv": "^16.3.1",
+    "mochawesome": "^7.1.3",
+    "puppeteer": "^24.34.0"
+  }
+}

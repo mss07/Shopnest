@@ -1,21 +1,17 @@
-import { useState , useContext} from "react";
+import { useState, useContext } from 'react';
 
+import { Badge, Box, Button, Typography } from '@mui/material';
+import { ShoppingCart } from '@mui/icons-material';
+import GlobalStyles from '@mui/styled-engine';
+import { useSelector } from 'react-redux';
 
-import { Badge, Box,Button, Typography } from "@mui/material";
-import {ShoppingCart} from '@mui/icons-material';
-import GlobalStyles from "@mui/styled-engine";
-import { useSelector } from "react-redux";
-
-import  { Datacontext } from "../../context/dataprovider";
+import { Datacontext } from '../../context/dataprovider';
 
 //components
-import Logindialog from "../login/logindialog";
-import Profile from "./profile";
-import { Link } from "react-router-dom";
-import CartItem from "../Cart/Cartitem";
-
-
-
+import Logindialog from '../login/logindialog';
+import Profile from './profile';
+import { Link } from 'react-router-dom';
+import _CartItem from '../Cart/Cartitem';
 
 const Wrapper = GlobalStyles(Box)`
 
@@ -26,7 +22,7 @@ margin: 0 3% 0 auto;
     font-size: 16px;
     align-items: centre;
 }
-`
+`;
 const Container = GlobalStyles(Link)`
 
  display:flex;
@@ -35,7 +31,7 @@ const Container = GlobalStyles(Link)`
  margin-Top: 4px;
 
 
-`
+`;
 
 const LoginButton = GlobalStyles(Button)`
 
@@ -50,60 +46,41 @@ font-weight: 600;
 height: 32px;
 
 
-`
-const CustomButtons= ()=>{
+`;
+const CustomButtons = () => {
+  const [open, setopen] = useState(false);
 
+  const { account, setaccount } = useContext(Datacontext);
+  const { cartItems } = useSelector(state => state.cart);
 
-    const [open,setopen]= useState(false);
+  const openDialog = () => {
+    setopen(true);
+  };
 
-    const {account, setaccount} = useContext(Datacontext);
-    const {cartItems } = useSelector(state => state.cart)
-
-    const openDialog = ()=>{
-
-     setopen(true);
-
-
-
-    }
-
-
-
-
-    return(
-
+  return (
     <Wrapper>
-         {        
-              account ? <Profile account= {account} setaccount={setaccount}/>
-              :
-             <LoginButton variant="contained" onClick={()=> openDialog() }>Login</LoginButton>
+      {account ? (
+        <Profile account={account} setaccount={setaccount} />
+      ) : (
+        <LoginButton variant='contained' onClick={() => openDialog()}>
+          Login
+        </LoginButton>
+      )}
 
+      <Typography style={{ marginTop: 3, width: 135 }}>
+        Become a Seller
+      </Typography>
+      <Typography style={{ marginTop: 3 }}> More </Typography>
 
-         }
+      <Container to='/Cart'>
+        <Badge badgeContent={cartItems?.length} color='secondary'>
+          <ShoppingCart />
+        </Badge>
 
-     <Typography style={{marginTop: 3, width:135}}>Become a Seller</Typography>
-     <Typography style={{marginTop: 3}}> More </Typography>
-
-     <Container to = '/Cart'>
-       <Badge badgeContent= {cartItems?.length} color="secondary">
-
-        <ShoppingCart/>
-
-       </Badge>
-
-     <Typography style={{marginLeft:10}}>cart</Typography>
-
-     </Container>
-     <Logindialog open={open} setopen={setopen}/>
-
+        <Typography style={{ marginLeft: 10 }}>cart</Typography>
+      </Container>
+      <Logindialog open={open} setopen={setopen} />
     </Wrapper>
-        
-    
-
-
-    )
-
-
-
-}
+  );
+};
 export default CustomButtons;

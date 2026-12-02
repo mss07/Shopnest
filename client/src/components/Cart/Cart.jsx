@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
-import GlobalStyles from "@mui/styled-engine" ;
+import GlobalStyles from '@mui/styled-engine';
 
-import { Box, Typography, Button, Grid} from '@mui/material';
+import { Box, Typography, Button, Grid } from '@mui/material';
 import { useParams } from 'react-router-dom';
 
 import { useSelector, useDispatch } from 'react-redux';
@@ -15,18 +15,18 @@ import { post } from '../../utils/paytm';
 import { payUsingPaytm } from '../../service/api';
 
 const Component = GlobalStyles(Grid)(({ theme }) => ({
-    padding: '30px 135px',
-    display: 'flex',
-    [theme.breakpoints.down('sm')]: {
-        padding: '15px 0'
-    }
+  padding: '30px 135px',
+  display: 'flex',
+  [theme.breakpoints.down('sm')]: {
+    padding: '15px 0',
+  },
 }));
 
 const LeftComponent = GlobalStyles(Grid)(({ theme }) => ({
-    paddingRight: 15,
-    [theme.breakpoints.down('sm')]: {
-        marginBottom: 15
-    }
+  paddingRight: 15,
+  [theme.breakpoints.down('sm')]: {
+    marginBottom: 15,
+  },
 }));
 
 const Header = GlobalStyles(Box)`
@@ -52,54 +52,64 @@ const StyledButton = GlobalStyles(Button)`
 `;
 
 const Cart = () => {
-    const { cartItems } = useSelector(state => state.cart);
-    
-    const { id } = useParams();
+  const { cartItems } = useSelector(state => state.cart);
 
-    const dispatch = useDispatch();
-    
-    useEffect(() => {
-        if(cartItems && id !== cartItems.id)   
-            dispatch(addToCart(id));
-    }, [dispatch, cartItems, id]);
+  const { id } = useParams();
 
-    const removeItemFromCart = (id) => {
-        dispatch(removeFromCart(id));
-    }
+  const dispatch = useDispatch();
 
-    const buyNow = async () => {
-        let response = await payUsingPaytm({ amount: 500, email: 'kunaltyagi@gmail.com'});
-        var information = {
-            action: 'https://securegw-stage.paytm.in/order/process',
-            params: response    
-        }
-        post(information);
-    }
+  useEffect(() => {
+    if (cartItems && id !== cartItems.id) dispatch(addToCart(id));
+  }, [dispatch, cartItems, id]);
 
-    return (
-        <>
-        { cartItems.length ? 
-            <Component container>
-                <LeftComponent item lg={9} md={9} sm={12} xs={12}>
-                    <Header>
-                        <Typography style={{fontWeight: 600, fontSize: 18}}>My Cart ({cartItems?.length})</Typography>
-                    </Header>
-                        {   cartItems.map(item => (
-                                <CartItem item={item} removeItemFromCart={removeItemFromCart}/>
-                            ))
-                        }
-                    <BottomWrapper>
-                        <StyledButton  onClick={()=> buyNow()}variant="contained">Place Order</StyledButton>
-                    </BottomWrapper>
-                </LeftComponent>
-                <Grid item lg={3} md={3} sm={12} xs={12}>
-                    <TotalView cartItems={cartItems} />
-                </Grid>
-            </Component> : <EmptyCart />
-        }
-        </>
+  const removeItemFromCart = id => {
+    dispatch(removeFromCart(id));
+  };
 
-    )
-}
+  const buyNow = async () => {
+    const response = await payUsingPaytm({
+      amount: 500,
+      email: 'kunaltyagi@gmail.com',
+    });
+    const information = {
+      action: 'https://securegw-stage.paytm.in/order/process',
+      params: response,
+    };
+    post(information);
+  };
+
+  return (
+    <>
+      {cartItems.length ? (
+        <Component container>
+          <LeftComponent item lg={9} md={9} sm={12} xs={12}>
+            <Header>
+              <Typography style={{ fontWeight: 600, fontSize: 18 }}>
+                My Cart ({cartItems?.length})
+              </Typography>
+            </Header>
+            {cartItems.map(item => (
+              <CartItem
+                key={item.id}
+                item={item}
+                removeItemFromCart={removeItemFromCart}
+              />
+            ))}
+            <BottomWrapper>
+              <StyledButton onClick={() => buyNow()} variant='contained'>
+                Place Order
+              </StyledButton>
+            </BottomWrapper>
+          </LeftComponent>
+          <Grid item lg={3} md={3} sm={12} xs={12}>
+            <TotalView cartItems={cartItems} />
+          </Grid>
+        </Component>
+      ) : (
+        <EmptyCart />
+      )}
+    </>
+  );
+};
 
 export default Cart;

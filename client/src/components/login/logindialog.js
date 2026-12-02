@@ -1,11 +1,11 @@
-import { useState, useContext } from "react";
+import { useState, useContext } from 'react';
 
-import { Box, Button, TextField, Typography } from "@mui/material";
-import GlobalStyles from "@mui/styled-engine";
+import { Box, Button, TextField, Typography } from '@mui/material';
+import GlobalStyles from '@mui/styled-engine';
 
-import Dialog from "@mui/material/Dialog";
-import { authenticatesignup, authenticatelogin } from "../../service/api";
-import { Datacontext } from "../../context/dataprovider";
+import Dialog from '@mui/material/Dialog';
+import { authenticatesignup, authenticatelogin } from '../../service/api';
+import { Datacontext } from '../../context/dataprovider';
 
 const Loginbutton = GlobalStyles(Button)`
     text-transform: none;
@@ -101,47 +101,41 @@ const Error = GlobalStyles(Typography)`
 
 
 
-`
+`;
 const accountinitialvalues = {
   login: {
-    view: "login",
-    heading: "login",
-    subheading: "Get access to your orders, wishlist and recommendations",
+    view: 'login',
+    heading: 'login',
+    subheading: 'Get access to your orders, wishlist and recommendations',
   },
   signup: {
-    view: "signup",
-    heading: "looks like you are new here",
-    subheading: "Sign up with your mobile number to get started",
+    view: 'signup',
+    heading: 'looks like you are new here',
+    subheading: 'Sign up with your mobile number to get started',
   },
 };
 
 const signupinitialvalues = {
-  firstname: "",
-  lastname: "",
-  username: "",
-  email: "",
-  password: "",
-  phone: "",
+  firstname: '',
+  lastname: '',
+  username: '',
+  email: '',
+  password: '',
+  phone: '',
 };
 
-
 const logininitialvalues = {
-
   username: '',
-  password: ''
-
-
-
-
-}
+  password: '',
+};
 
 const Logindialog = ({ open, setopen }) => {
   const [account, toggleaccount] = useState(accountinitialvalues.login);
   const [signup, setsignup] = useState(signupinitialvalues);
-  const [login,setlogin] = useState(logininitialvalues);
-  const [error, seterror] =  useState(false);
+  const [login, setlogin] = useState(logininitialvalues);
+  const [error, seterror] = useState(false);
 
-  const {setaccount} = useContext(Datacontext);
+  const { setaccount } = useContext(Datacontext);
 
   const handleclose = () => {
     setopen(false);
@@ -152,123 +146,113 @@ const Logindialog = ({ open, setopen }) => {
   const togglesignup = () => {
     toggleaccount(accountinitialvalues.signup);
   };
-  const onInputchange = (e) => {
+  const onInputchange = e => {
     setsignup({ ...signup, [e.target.name]: e.target.value });
   };
 
   const signupuser = async () => {
-    let response=  await authenticatesignup(signup);
-    if(!response) return;
+    const response = await authenticatesignup(signup);
+    if (!response) return;
     handleclose();
     setaccount(signup.firstname);
-
   };
 
-  const onvaluechange = (e)=>{
-
-    setlogin({...login, [e.target.name]: e.target.value});
-
-
-
+  const onvaluechange = e => {
+    setlogin({ ...login, [e.target.name]: e.target.value });
   };
 
-  const loginuser = async()=>{
-    
-    let response = await authenticatelogin(login);
-    console.log(response);
-    if(response.status===200){
-
+  const loginuser = async () => {
+    const response = await authenticatelogin(login);
+    console.error(response);
+    if (response.status === 200) {
       handleclose();
       setaccount(response.data.data.firstname);
-    }
-
-    else{
-
+    } else {
       seterror(true);
     }
-
-
-
-
   };
 
   return (
     <Dialog
       open={open}
       onClose={handleclose}
-      PaperProps={{ sx: { maxWidth: "unset" } }}
+      PaperProps={{ sx: { maxWidth: 'unset' } }}
     >
       <Component>
-        <Box style={{ display: "flex", height: "100%" }}>
+        <Box style={{ display: 'flex', height: '100%' }}>
           <Image>
-            <Typography variant="h5">{account.heading}</Typography>
+            <Typography variant='h5'>{account.heading}</Typography>
             <Typography style={{ marginTop: 20 }}>
               {account.subheading}
             </Typography>
           </Image>
-          {account.view === "login" ? (
+          {account.view === 'login' ? (
             <Wrapper>
               <TextField
-                variant="standard"
-                onChange={(e)=> onvaluechange(e)}
-                name="username"
-                label="Enter username"
+                variant='standard'
+                onChange={e => onvaluechange(e)}
+                name='username'
+                label='Enter username'
               />
-              { error && <Error>please enter valid username or password</Error>}
-              <TextField variant="standard"   onChange={(e)=> onvaluechange(e)}
-                name="password"label="password " />
+              {error && <Error>please enter valid username or password</Error>}
+              <TextField
+                variant='standard'
+                onChange={e => onvaluechange(e)}
+                name='password'
+                label='password '
+              />
               <Text>
-                By continuing, you agree to flipkart terms of use and privacy
+                By continuing, you agree to shopnest terms of use and privacy
                 policy
               </Text>
 
-              <Loginbutton onClick={()=> loginuser()}>Login</Loginbutton>
-              <Typography style={{ textAlign: "center" }}>OR</Typography>
+              <Loginbutton onClick={() => loginuser()}>Login</Loginbutton>
+              <Typography style={{ textAlign: 'center' }}>OR</Typography>
               <Requesrotp>Request OTP</Requesrotp>
               <Createaccount
-                style={{ textAlign: "center" }}
+                style={{ textAlign: 'center' }}
                 onClick={() => togglesignup()}
               >
-                New to flipkart? create account
+                New to Shopnest? create account
               </Createaccount>
             </Wrapper>
           ) : (
             <Wrapper>
               <TextField
-                variant="standard"
-                onChange={(e) => onInputchange(e)}
-                name="firstname"
-                label="Enter first name "
+                variant='standard'
+                onChange={e => onInputchange(e)}
+                name='firstname'
+                label='Enter first name '
               />
               <TextField
-                variant="standard"
-                onChange={(e) => onInputchange(e)}
-                name="lastname"
-                label="Enter last name "
+                variant='standard'
+                onChange={e => onInputchange(e)}
+                name='lastname'
+                label='Enter last name '
               />
               <TextField
-                variant="standard"
-                onChange={(e) => onInputchange(e)}
-                name="username"
-                label="Enter username "
+                variant='standard'
+                onChange={e => onInputchange(e)}
+                name='username'
+                label='Enter username '
               />
               <TextField
-                variant="standard"
-                onChange={(e) => onInputchange(e)}
-                name="email"
-                label="Enter Email "
+                variant='standard'
+                onChange={e => onInputchange(e)}
+                name='email'
+                label='Enter Email '
               />
               <TextField
-                variant="standard"
-                onChange={(e) => onInputchange(e)}
-                name="password"
-                label="Enter password"
+                variant='standard'
+                onChange={e => onInputchange(e)}
+                name='password'
+                label='Enter password'
               />
               <TextField
-                variant="standard"
-                onChange={(e) => onInputchange(e)}
-                name="phone"
-                label="Enter phone"
+                variant='standard'
+                onChange={e => onInputchange(e)}
+                name='phone'
+                label='Enter phone'
               />
 
               <Loginbutton onClick={signupuser}>Continue</Loginbutton>

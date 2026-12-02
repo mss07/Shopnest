@@ -1,17 +1,17 @@
-# Getting Started with Create React App
+# ShopNest Client - React + Vite + ESLint + Prettier
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern React application built with Vite, featuring comprehensive code quality tools and development experience optimizations.
 
-## Available Scripts
+## 🚀 Tech Stack
 
-In the project directory, you can run:
-
-### `npm start`
-
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
-
-The page will reload when you make changes.\
+- **React 18.3** - Modern React with hooks and concurrent features
+- **Vite 6.0** - Lightning-fast build tool and dev server
+- **ESLint 9.x** - Latest ESLint with flat config for code quality
+- **Prettier 3.4** - Opinionated code formatting
+- **Material-UI 5.x** - React component library
+- **Redux Toolkit** - State management
+- **React Router 6.x** - Client-side routing
+- * page will reload when you make changes.\
 You may also see any lint errors in the console.
 
 ### `npm test`

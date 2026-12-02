@@ -1,6 +1,5 @@
-import { useState, useEffect } from 'react';
-import GlobalStyles from "@mui/styled-engine" ;
-
+import { useState, useEffect, useCallback } from 'react';
+import GlobalStyles from '@mui/styled-engine';
 
 import { Box, Typography } from '@mui/material';
 
@@ -38,53 +37,59 @@ const TotalAmount = GlobalStyles(Typography)`
 const Discount = GlobalStyles(Typography)`
     font-size: 16px; 
     color: green;
-`
+`;
 
 // component: {
 //     // width: '30%'
 // },
 
-
 const TotalView = ({ cartItems }) => {
-    const [price, setPrice] = useState(0);
-    const [discount, setDiscount] = useState(0)
+  const [price, setPrice] = useState(0);
+  const [discount, setDiscount] = useState(0);
 
-    useEffect(() => {
-        totalAmount();
-    }, [cartItems]);
-    
-    const totalAmount = () => {
-        let price = 0, discount = 0;
-        cartItems.forEach((item) => {
-            price += item.price.mrp;
-            discount += (item.price.mrp - item.price.cost) ;
+  const totalAmount = useCallback(() => {
+    let price = 0,
+      discount = 0;
+    cartItems.forEach(item => {
+      price += item.price.mrp;
+      discount += item.price.mrp - item.price.cost;
     });
-        setPrice(price);
-        setDiscount(discount);
-    };
+    setPrice(price);
+    setDiscount(discount);
+  }, [cartItems]);
 
-    return (
-        <Box>  {/* className={classes.component}> */}
-            <Header>
-                <Heading>PRICE DETAILS</Heading>
-            </Header>
-            <Container>
-                <Typography>Price ({cartItems?.length} item)
-                    <Price component="span">₹{price}</Price>
-                </Typography>
-                <Typography>Discount
-                    <Price component="span">-₹{discount}</Price>
-                </Typography>
-                <Typography>Delivery Charges
-                    <Price component="span">₹40</Price>
-                </Typography>
-                <TotalAmount>Total Amount
-                    <Price>₹{price - discount + 40}</Price>
-                </TotalAmount>
-                <Discount>You will save ₹{discount - 40} on this order</Discount>
-            </Container>
-        </Box>
-    )
-}
+  useEffect(() => {
+    totalAmount();
+  }, [totalAmount]);
+
+  return (
+    <Box>
+      {' '}
+      {/* className={classes.component}> */}
+      <Header>
+        <Heading>PRICE DETAILS</Heading>
+      </Header>
+      <Container>
+        <Typography>
+          Price ({cartItems?.length} item)
+          <Price component='span'>₹{price}</Price>
+        </Typography>
+        <Typography>
+          Discount
+          <Price component='span'>-₹{discount}</Price>
+        </Typography>
+        <Typography>
+          Delivery Charges
+          <Price component='span'>₹40</Price>
+        </Typography>
+        <TotalAmount>
+          Total Amount
+          <Price>₹{price - discount + 40}</Price>
+        </TotalAmount>
+        <Discount>You will save ₹{discount - 40} on this order</Discount>
+      </Container>
+    </Box>
+  );
+};
 
 export default TotalView;
